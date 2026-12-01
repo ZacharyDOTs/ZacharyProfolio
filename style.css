@@ -109,6 +109,19 @@ img,video{display:block;max-width:100%}
 .about-list a{border-bottom:1px solid var(--line2);transition:border-color .2s}
 .about-list a:hover{border-color:var(--fg)}
 
+/* ---------- 經歷 ---------- */
+.exp{margin-top:clamp(64px,8vw,112px);padding-top:32px;border-top:1px solid var(--line)}
+.exp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(40px,6vw,96px);align-items:start}
+.exp-h{display:flex;align-items:baseline;gap:12px;margin:0 0 8px;padding-bottom:16px;border-bottom:1px solid var(--line2);font:700 13px var(--mono);letter-spacing:.16em;color:var(--fg)}
+.exp-h span{font:400 12px var(--sans);letter-spacing:.08em;color:var(--dim)}
+.exp-list{list-style:none;margin:0;padding:0}
+.exp-list li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.x-yr{font-size:11px;letter-spacing:.08em;color:var(--dim);padding-top:4px;white-space:nowrap}
+.x-txt{display:flex;flex-direction:column;gap:4px;min-width:0;padding-left:16px;border-left:1px solid var(--line2)}
+.x-sep{margin:0 .6em;color:var(--dim)}
+.x-name{font:500 15px/1.6 var(--sans);color:var(--fg);overflow-wrap:anywhere}
+.x-role{font:400 13px/1.6 var(--sans);color:var(--mut)}
+
 .foot{margin-top:clamp(64px,8vw,120px);border-top:1px solid var(--line)}
 .foot-in{max-width:1480px;margin:0 auto;padding:24px var(--gut) calc(24px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;font-size:11px;letter-spacing:.06em;color:var(--dim)}
 .foot a:hover{color:var(--fg)}
@@ -175,7 +188,8 @@ body.locked{overflow:hidden}
   .feat-row .feat-video{order:-1}
   .feat-photo .media{aspect-ratio:4/5}
   .grid{grid-template-columns:1fr}
-  .about-grid{grid-template-columns:1fr}
+  .about-grid,.exp-grid{grid-template-columns:1fr}
+  .exp-list li{grid-template-columns:80px minmax(0,1fr);gap:12px}
   .about-list div{grid-template-columns:90px 1fr}
   .lb-nav{position:absolute;bottom:12px;z-index:1;background:rgba(10,10,10,.7)}
   #lbPrev{left:12px}#lbNext{right:12px}
