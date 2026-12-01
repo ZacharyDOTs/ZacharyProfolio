@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zachary Yang — Photography &amp; Video</title>
+<meta name="description" content="Zachary Yang — 攝影與影像作品集：運動賽事、活動紀錄、品牌影像。">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zachary Yang — Photography &amp; Video">
+<meta property="og:description" content="攝影與影像作品集：運動賽事、活動紀錄、品牌影像。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Cpath d='M9 9h14L9 23h14' fill='none' stroke='%23fafafa' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">跳到作品</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="name" href="#" data-home>Zachary Yang</a>
+    <nav class="nav" aria-label="主選單">
+      <div class="filters" role="group" aria-label="作品類型">
+        <button class="f on" data-filter="all" aria-pressed="true">ALL<sup class="n" data-count="all"></sup></button>
+        <button class="f" data-filter="photo" aria-pressed="false">平面<sup class="n" data-count="photo"></sup></button>
+        <button class="f" data-filter="video" aria-pressed="false">動態<sup class="n" data-count="video"></sup></button>
+      </div>
+      <a class="lnk" href="#about">ABOUT</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ========= 首頁標語：直接改下面兩行文字 ========= -->
+  <section class="intro" aria-label="簡介">
+    <p class="intro-k">PHOTOGRAPHY / VIDEO — TAIWAN</p>
+    <h1 class="intro-h">運動賽事、活動紀錄與品牌影像。<br class="br">用畫面留下現場的溫度。</h1>
+  </section>
+
+  <section id="work" aria-label="作品">
+    <div id="hero"></div>
+    <div id="grid" class="grid"></div>
+    <p id="msg" class="msg" hidden></p>
+  </section>
+
+  <!-- ========= 關於 / 聯絡：直接改這一段的文字與連結 ========= -->
+  <section id="about" class="about" aria-labelledby="about-h">
+    <h2 id="about-h" class="sec-h">ABOUT</h2>
+    <div class="about-grid">
+      <div class="about-txt">
+        <p>你好，我是 Zachary Yang，自由接案的攝影師與影像創作者。主要拍攝運動賽事、活動紀錄與品牌形象，從現場拍攝到剪輯後製都能一手包辦。</p>
+        <p>歡迎來信洽詢合作，告訴我拍攝日期、地點與需求，我會盡快回覆。</p>
+      </div>
+      <dl class="about-list">
+        <div><dt>SERVICES</dt><dd>運動賽事攝影 · 活動紀錄 · 精華影片剪輯 · 品牌形象</dd></div>
+        <div><dt>EMAIL</dt><dd><a href="mailto:younger0226work@gmail.com">younger0226work@gmail.com</a></dd></div>
+        <!-- 有 Instagram 的話：刪掉下一行的 hidden，並把網址和帳號換成你的 -->
+        <div hidden><dt>INSTAGRAM</dt><dd><a href="https://www.instagram.com/your_account/" target="_blank" rel="noopener">@your_account</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span>© <span id="yr"></span> Zachary Yang</span>
+    <a href="mailto:younger0226work@gmail.com">younger0226work@gmail.com</a>
+    <a href="#" class="totop" data-home>BACK TO TOP ↑</a>
+  </div>
+</footer>
+
+<!-- 案子頁：照片作品點開後，顯示整組照片 -->
+<dialog id="proj" class="sheet" aria-labelledby="pjTitle">
+  <div class="sheet-top">
+    <div class="sheet-cap">
+      <h2 id="pjTitle"></h2>
+      <p id="pjMeta" class="cap-meta"></p>
+    </div>
+    <button class="ibtn" data-close aria-label="關閉"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+  </div>
+  <div class="sheet-body">
+    <p id="pjDesc" class="pj-desc" hidden></p>
+    <div id="pjGrid" class="pj-grid"></div>
+  </div>
+</dialog>
+
+<!-- 單張照片檢視 -->
+<dialog id="lightbox" class="lb" aria-label="照片檢視">
+  <div class="lb-top">
+    <span id="lbCount" class="lb-count"></span>
+    <span id="lbTitle" class="lb-title"></span>
+    <button class="ibtn" data-close aria-label="關閉"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+  </div>
+  <div class="lb-stage">
+    <button id="lbPrev" class="ibtn lb-nav" aria-label="上一張"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 4l-7 7 7 7"/></svg></button>
+    <img id="lbImg" alt="">
+    <button id="lbNext" class="ibtn lb-nav" aria-label="下一張"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 4l7 7-7 7"/></svg></button>
+  </div>
+  <div id="lbStrip" class="lb-strip" aria-label="縮圖"></div>
+</dialog>
+
+<!-- 影片播放 -->
+<dialog id="player" class="lb player" aria-labelledby="plTitle">
+  <div class="lb-top">
+    <span id="plTitle" class="lb-title"></span>
+    <a id="plExt" class="tag tag-link" target="_blank" rel="noopener" hidden></a>
+    <button class="ibtn" data-close aria-label="關閉"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+  </div>
+  <div class="pl-stage"><div id="plBox" class="pl-box"></div></div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
