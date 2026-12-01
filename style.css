@@ -83,6 +83,13 @@ img,video{display:block;max-width:100%}
 .card.feat-photo .media>img.fg{object-fit:cover}
 .feat-photo .bg{display:none}
 .hero.single .media{aspect-ratio:16/9;max-height:80vh}
+/* 平面分類第一排：左直式、右兩個橫式上下疊，封面都完整不裁切 */
+.mosaic{display:grid;gap:clamp(12px,1.6vw,20px);align-items:start}
+.m-stack{display:flex;flex-direction:column;gap:clamp(16px,2vw,24px);min-width:0}
+.mosaic .media{aspect-ratio:var(--ar)}
+.mosaic .card .media>img.fg{object-fit:cover}
+.mosaic .bg{display:none}
+.m-wide .tt{font-size:15px}
 
 .msg{margin:80px auto;max-width:560px;text-align:center;font-size:13px;line-height:1.9;color:var(--dim)}
 .skel .media{background:linear-gradient(100deg,var(--panel) 40%,#1b1b1b 50%,var(--panel) 60%) 0 0/300% 100%;animation:sk 1.4s linear infinite}
@@ -163,6 +170,8 @@ body.locked{overflow:hidden}
   .f,.lnk{padding:0 10px}
   .br{display:none}
   .feat-row{grid-template-columns:1fr}
+  .mosaic{grid-template-columns:1fr!important}
+  .m-tall .media{width:min(100%,calc(75vh * var(--ar)));margin:0 auto}
   .feat-row .feat-video{order:-1}
   .feat-photo .media{aspect-ratio:4/5}
   .grid{grid-template-columns:1fr}

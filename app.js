@@ -138,6 +138,41 @@ function makeCard(p, hero) {
   return card;
 }
 
+/* 平面分類第一排：左 = 直式封面（完整），右 = 兩個橫式封面上下疊（完整）
+   左右欄寬依封面比例計算，讓兩邊圖片高度對齊。找不到直式或橫式不足兩個時，回傳 null 用原本排法 */
+const coverAR = p => { const im = p.images[0]; return im && im.w && im.h ? im.w / im.h : null; };
+function photoMosaic(list) {
+  const tall = list.find(p => { const a = coverAR(p); return a && a < 1; });
+  const wide = list.filter(p => p !== tall && (coverAR(p) || 1.5) >= 1).slice(0, 2);
+  if (!tall || wide.length < 2) return null;
+  const aL = coverAR(tall), a1 = coverAR(wide[0]) || 1.5, a2 = coverAR(wide[1]) || 1.5;
+  const row = el('div', 'mosaic');
+  // 欄寬比例：左欄寬 = aL × H；右欄寬 = H ÷ (1/a1 + 1/a2)
+  row.style.gridTemplateColumns = `${aL.toFixed(4)}fr ${(1 / (1 / a1 + 1 / a2)).toFixed(4)}fr`;
+  const left = makeCard(tall, true); left.classList.add('m-tall');
+  left.style.setProperty('--ar', aL.toFixed(4));
+  const right = el('div', 'm-stack');
+  [[wide[0], a1], [wide[1], a2]].forEach(([p, a]) => {
+    const c = makeCard(p, true); c.classList.add('m-wide'); c.style.setProperty('--ar', a.toFixed(4)); right.append(c);
+  });
+  row.append(left, right);
+  heroSlot.append(row);
+  // 精算左欄寬度：右欄多了一組標題和間距，要扣掉，兩邊圖片的底部才會對齊
+  const k = 1 / a1 + 1 / a2;
+  const fit = () => {
+    if (getComputedStyle(row).gridTemplateColumns.split(' ').length < 2 && matchMedia('(max-width:720px)').matches) { row.style.gridTemplateColumns = ''; return; }
+    const W = row.clientWidth, g = parseFloat(getComputedStyle(row).columnGap) || 0;
+    const first = right.firstChild;
+    const E = first.getBoundingClientRect().height - first.querySelector('.media').getBoundingClientRect().height
+            + (parseFloat(getComputedStyle(right).rowGap) || 0);
+    const wL = aL * (k * (W - g) + E) / (1 + aL * k);
+    if (wL > 0 && wL < W) row.style.gridTemplateColumns = `${wL.toFixed(1)}px minmax(0,1fr)`;
+  };
+  requestAnimationFrame(fit);
+  if ('ResizeObserver' in window) new ResizeObserver(() => requestAnimationFrame(fit)).observe(row);
+  return [tall, ...wide];
+}
+
 function render() {
   const list = all.filter(p => filter === 'all' || p.type === filter);
   heroSlot.replaceChildren();
@@ -157,6 +192,8 @@ function render() {
     row.append(left, right);
     heroSlot.append(row);
     featured = [ph, v];
+  } else if (filter === 'photo' && (featured = photoMosaic(list))) {
+    // 平面：左邊直式完整呈現，右邊兩個橫式上下疊（見 photoMosaic）
   } else {
     const c = makeCard(list[0], true); c.classList.add('single');
     heroSlot.append(c);
